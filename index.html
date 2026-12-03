@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star Kagune</title>
+<meta name="description" content="A letter from Umair, founder of Star Kagune. Every open order is being packed and shipped.">
+<meta property="og:title" content="Star Kagune">
+<meta property="og:description" content="A letter from Umair. Every open order is being packed and shipped.">
+<meta property="og:image" content="https://starkagune.com/share.png">
+<meta name="theme-color" content="#ffdd57">
+<link rel="icon" href="icon.png">
+<style>
+  @font-face { font-family:'Bowlby One'; src:url('sk-font-bowlby-one.woff2') format('woff2'); font-display:swap; }
+  @font-face { font-family:'Nunito'; font-weight:200 1000; src:url('sk-font-nunito.woff2') format('woff2'); font-display:swap; }
+  :root { --ink:#1b1b1b; --pink:#ff3d6e; --yel:#ffdd57; --sky:#8fd0ff; --paper:#fff7d6; --green:#1f9d55; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { background:var(--yel); }
+  body {
+    min-height:100vh; color:var(--ink); font-family:'Nunito', Arial, sans-serif; font-weight:700;
+    background:
+      repeating-conic-gradient(from 0deg at 50% 0%, rgba(255,255,255,.28) 0deg 9deg, transparent 9deg 18deg),
+      radial-gradient(rgba(27,27,27,.10) 1.6px, transparent 1.7px) 0 0 / 18px 18px,
+      var(--yel);
+    display:flex; flex-direction:column; align-items:center; padding:28px 16px 48px;
+  }
+  .ticker { position:fixed; top:0; left:0; right:0; height:38px; background:var(--ink); color:var(--yel); overflow:hidden; z-index:5;
+            font-family:'Bowlby One', Impact, sans-serif; font-size:15px; letter-spacing:.04em; display:flex; align-items:center; white-space:nowrap; }
+  .ticker span { display:inline-block; padding-left:100%; animation:tick 26s linear infinite; }
+  .ticker b { color:var(--pink); font-weight:400; margin:0 14px; }
+  @keyframes tick { to { transform:translateX(-100%); } }
+  .logo { width:min(86vw, 560px); height:auto; margin:46px 0 40px; filter:drop-shadow(0 6px 0 rgba(27,27,27,.12)); }
+  .card {
+    position:relative; width:100%; max-width:620px; background:var(--paper);
+    border:4px solid var(--ink); border-radius:26px; box-shadow:10px 10px 0 var(--ink);
+    padding:34px 24px 28px;
+  }
+  .tag { position:absolute; top:-22px; left:22px; transform:rotate(-4deg);
+         background:var(--pink); color:#fff; border:4px solid var(--ink); border-radius:999px; box-shadow:4px 4px 0 var(--ink);
+         font-family:'Bowlby One', Impact, sans-serif; font-size:16px; padding:8px 18px 5px; letter-spacing:.02em; }
+  .card p { font-size:18px; line-height:1.55; margin-bottom:16px; text-wrap:pretty; }
+  .card p:last-of-type { margin-bottom:0; }
+  .big { font-family:'Bowlby One', Impact, sans-serif; font-weight:400; font-size:26px !important; line-height:1.1 !important; margin:4px 0 18px !important; }
+  .orders {
+    background:var(--sky); border:4px solid var(--ink); border-radius:20px; box-shadow:6px 6px 0 var(--ink);
+    padding:16px 18px; margin:8px 0 22px; transform:rotate(-1deg);
+  }
+  .orders .h { font-family:'Bowlby One', Impact, sans-serif; font-size:20px; line-height:1.1; margin-bottom:6px; }
+  .orders p { margin:0 !important; font-size:17px; }
+  .sig { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:22px; padding-top:18px; border-top:3px dashed rgba(27,27,27,.25); }
+  .sig .name { font-family:'Bowlby One', Impact, sans-serif; font-size:30px; line-height:1; color:var(--pink); -webkit-text-stroke:1.5px var(--ink); }
+  .sig .role { font-size:14px; margin-top:6px; opacity:.75; }
+  .heart { width:74px; height:74px; border-radius:50%; background:var(--pink); border:4px solid var(--ink); box-shadow:4px 4px 0 var(--ink);
+           display:flex; align-items:center; justify-content:center; transform:rotate(10deg); flex:none; }
+  .heart svg { width:36px; height:36px; }
+  .help {
+    margin-top:34px; width:100%; max-width:620px; background:#fff; border:4px solid var(--ink); border-radius:22px; box-shadow:8px 8px 0 var(--ink);
+    padding:20px 22px; text-align:center;
+  }
+  .help .h { font-family:'Bowlby One', Impact, sans-serif; font-size:20px; margin-bottom:8px; }
+  .help p { font-size:16px; line-height:1.5; }
+  .btn { display:inline-block; margin-top:14px; background:var(--pink); color:#fff; text-decoration:none; font-family:'Bowlby One', Impact, sans-serif;
+         font-size:17px; padding:13px 24px 10px; border:4px solid var(--ink); border-radius:999px; box-shadow:5px 5px 0 var(--ink); transition:transform .15s, box-shadow .15s; }
+  .btn:hover { transform:translate(2px,2px); box-shadow:3px 3px 0 var(--ink); }
+  .btn:focus-visible { outline:3px solid var(--ink); outline-offset:4px; }
+  footer { margin-top:30px; font-family:'Bowlby One', Impact, sans-serif; font-size:13px; letter-spacing:.06em; }
+  @media (min-width:640px) { body { padding-top:40px; } .card { padding:44px 46px 34px; } .card p { font-size:19px; } .big { font-size:32px !important; } }
+  @media (prefers-reduced-motion:reduce) { .ticker span { animation:none; padding-left:16px; } }
+</style>
+</head>
+<body>
+  <div class="ticker" aria-hidden="true"><span>THANK YOU <b>&#9733;</b> EVERY ORDER SHIPS <b>&#9733;</b> 10,000+ ORDERS PACKED BY HAND <b>&#9733;</b> WE LOVE YOU <b>&#9733;</b> THANK YOU <b>&#9733;</b> EVERY ORDER SHIPS <b>&#9733;</b> 10,000+ ORDERS PACKED BY HAND <b>&#9733;</b> WE LOVE YOU</span></div>
+
+  <img class="logo" src="logo.png" alt="Star Kagune" width="986" height="129">
+
+  <main class="card">
+    <div class="tag">A LETTER FROM UMAIR</div>
+    <p>to everyone who ever ordered from star kagune,</p>
+    <p class="big">it's umair. today shopify shut star kagune down.</p>
+    <p>ip violations, again. this website is closed.</p>
+
+    <div class="orders">
+      <div class="h">GOT AN ORDER WITH US?</div>
+      <p>breathe. every single order is getting packed and shipped. your tracking comes by email like normal.</p>
+    </div>
+
+    <p>i'm not gonna lie, this one hurts.</p>
+    <p>10,000+ orders, all packed by hand in texas. every shelf photo you sent us. every late night dm asking for a character. every unboxing video. that was the whole thing. you and me.</p>
+    <p>you turned a little figure store into something way bigger than i ever thought it could be.</p>
+    <p>thank you for every order, every review, every share, every message telling us to keep going. we saw all of them.</p>
+    <p>this isn't really goodbye. more like see you around.</p>
+    <p>we love you guys so much.</p>
+
+    <div class="sig">
+      <div><div class="name">UMAIR</div><div class="role">founder, star kagune</div></div>
+      <div class="heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#fff" stroke="#1b1b1b" stroke-width="1.6" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></div>
+    </div>
+  </main>
+
+  <section class="help">
+    <div class="h">QUESTIONS ABOUT YOUR ORDER?</div>
+    <p>email us with your order number and we'll get back to you.</p>
+    <a class="btn" href="mailto:ceo@starkagune.com">EMAIL CEO@STARKAGUNE.COM</a>
+  </section>
+
+  <footer>STAR KAGUNE &middot; 2026</footer>
+</body>
+</html>
