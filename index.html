@@ -79,6 +79,24 @@
   footer { margin-top:30px; font-family:'Bowlby One', Impact, sans-serif; font-size:13px; letter-spacing:.06em; }
   @media (min-width:640px) { body { padding-top:40px; } .card { padding:50px 48px 36px; } .card p { font-size:19px; } .big { font-size:34px !important; }
                              .notes { grid-template-columns:1fr 1fr; } .stats { grid-template-columns:repeat(3,1fr); } .stat { display:block; text-align:center; padding:12px 10px; } .stat b { min-width:0; font-size:28px; } .stat span { font-size:13.5px; margin-top:6px; } }
+
+  body { position:relative; }
+  .card, .help, .logo, footer { position:relative; z-index:2; }
+  .parade { width:100vw; overflow:hidden; margin:-18px 0 22px; position:relative; z-index:2; pointer-events:none; }
+  .parade.bot { margin:34px 0 -10px; }
+  .parade .track { display:flex; width:max-content; animation:walk 70s linear infinite; }
+  .parade.bot .track { animation-direction:reverse; }
+  .parade img { height:96px; width:auto; margin:0 6px; filter:drop-shadow(0 5px 0 rgba(27,27,27,.18)); animation:bob 1.6s ease-in-out infinite; }
+  .parade img:nth-child(even) { animation-delay:-.8s; }
+  @keyframes walk { to { transform:translateX(-50%); } }
+  @keyframes bob { 50% { transform:translateY(-6px); } }
+  .crowd { position:absolute; inset:0; z-index:1; pointer-events:none; overflow:hidden; }
+  .crowd img { position:absolute; width:auto; opacity:0; filter:drop-shadow(0 6px 0 rgba(27,27,27,.2));
+               animation:spawn .55s cubic-bezier(.3,1.6,.5,1) forwards, float 3.2s ease-in-out infinite; }
+  @keyframes spawn { from { opacity:0; transform:scale(.2) rotate(var(--r)); } to { opacity:1; transform:scale(1) rotate(var(--r)); } }
+  @keyframes float { 50% { translate:0 -8px; } }
+  @media (min-width:640px) { .parade img { height:120px; } }
+  @media (prefers-reduced-motion:reduce) { .parade .track, .parade img { animation:none; } .crowd img { animation:none; opacity:1; transform:rotate(var(--r)); } }
   @media (prefers-reduced-motion:reduce) { .ticker span { animation:none; padding-left:16px; } }
 </style>
 </head>
@@ -87,28 +105,34 @@
 
   <img class="logo" src="logo.png" alt="Star Kagune" width="986" height="129">
 
+  <div class="parade top" aria-hidden="true"><div class="track" data-row="top"></div></div>
   <main class="card">
     <div class="tag">A LETTER FROM UMAIR</div>
     <p class="hi">to everyone who ever ordered from star kagune,</p>
-    <p class="big">it's umair. today shopify shut star kagune down.</p>
-    <p>the reason is ip. crunchyroll. this website is closed, and i'm not going to dress that up for you.</p>
+    <p class="big">it's umair. on december 3rd, shopify shut star kagune down.</p>
+    <p>the reason is ip. crunchyroll. this website is closed.</p>
 
     <div class="orders">
       <div class="h">GOT AN ORDER WITH US?</div>
       <p>breathe. every single order is getting packed and shipped. your tracking comes by email like normal. if anything shows up wrong, email me and i'll make it right.</p>
     </div>
 
+    <div class="sec">HOW THIS STARTED</div>
+    <p>i was 18 when i started this. it wasn't figures back then. it was t-shirts.</p>
+    <p>i wanted good quality shirts of the shows i loved, and nobody was making them. so i figured i'd make them myself.</p>
+    <p>then we found led light boxes. those were pretty cool. then we found mini figures, and those took over. they became the bestsellers of the whole store, so we just kept making more.</p>
+    <p>that's how a t-shirt idea turned into more than ten thousand boxes.</p>
+
     <div class="sec">WHAT ACTUALLY HAPPENED</div>
-    <p>a lot of you are going to hear rumors, so here's the real story, straight from me.</p>
-    <p>back in september, we ran into ip issues with crunchyroll over the designs we carry. that's the reason we closed in october. it wasn't money. it wasn't a scam. nobody ran off with anyone's order.</p>
+    <p>a lot of you are going to hear rumors, so i want you to hear it from me.</p>
+    <p>earlier this year, we ran into ip issues with crunchyroll over the designs we carry. that's why we closed before. it wasn't money. it wasn't a scam. nobody ran off with anyone's order.</p>
     <p>then you asked us to come back. so we opened the doors again for the holidays.</p>
     <p>on december 3rd, shopify received more copyright notices about our listings and shut the whole store down that same afternoon. the website went dark mid-sale, with orders still on the shelf.</p>
-    <p>that's it. crunchyroll and ip. if anyone asks you what happened to star kagune, now you know.</p>
+    <p>so if anyone asks you what happened to star kagune: crunchyroll and ip.</p>
 
     <div class="sec">THE BOX ON YOUR DOORSTEP</div>
     <p>you know the moment. the box shows up. you shake it a little. you already know which one you're opening first.</p>
-    <p>that moment happened more than ten thousand times.</p>
-    <p>every one of those boxes was packed by hand in texas. we checked the faces. we counted twice when an order had doubles. sometimes we still got it wrong, and you told us, and we fixed it.</p>
+    <p>every one of those boxes was packed by hand in texas. we counted twice when an order had doubles. sometimes we still got it wrong, and you told us, and we fixed it.</p>
 
     <div class="stats" aria-label="Star Kagune by the numbers">
       <div class="stat"><b>10,000+</b><span>orders packed by hand in texas</span></div>
@@ -117,10 +141,9 @@
     </div>
 
     <div class="sec">YOU MADE IT BIGGER THAN IT WAS</div>
-    <p>this started as a little figure store. it was never supposed to turn into this.</p>
-    <p>then you started sending things back to us. shelf photos. keychains clipped to backpacks. late night dms asking if we could make one more character. kids opening boxes on video.</p>
-    <p>when we reopened in october, 622 orders came in that first night. i sat there refreshing the screen like an idiot.</p>
-    <p>and this year you sent me 135 emails that had nothing to do with tracking numbers. i saved every one.</p>
+    <p>then you started sending things back to us. the shelf photos. the requests you hit us up with at 2am, asking for one more character.</p>
+    <p>the night we reopened in october, you showed up for us all over again.</p>
+    <p>and you wrote to me, and not about tracking numbers. i saved every one of those emails.</p>
 
     <div class="sec">SOME OF THEM I READ MORE THAN ONCE</div>
     <div class="notes">
@@ -129,14 +152,12 @@
       <div class="note"><q>I got him a handful for Christmas last year and had planned to come back year over year...</q><div class="who">AYANNA J.</div></div>
       <div class="note"><q>seeing you guys shut down made me feel sad, but I wanted to show my support to you before you guys go.</q><div class="who">JASMINE B.</div></div>
     </div>
-    <p>a dad saving up for one order for his son. a sister building a collection for her little brother, one christmas at a time. people buying a figure just to say thanks on the way out.</p>
-    <p>that's who this was for. not the numbers. you.</p>
 
-    <div class="sec">WHAT I'M NOT GOING TO DO</div>
-    <p>i'm not going to trash anyone. the ip belongs to them. that part is on us.</p>
-    <p>i'm not going to tell you this is the end of everything. i honestly don't know that yet.</p>
-    <p>i'm not going to pretend it doesn't hurt. it does.</p>
-    <p>and i'm not going to leave anyone hanging. every order goes out.</p>
+    <div class="sec">WHERE I'M AT</div>
+    <p>i'm not here to trash anyone.</p>
+    <p>is this the end of everything? honestly, i don't know yet.</p>
+    <p>it hurts. i won't pretend it doesn't.</p>
+    <p>and nobody gets left hanging. every order goes out.</p>
 
     <div class="sec">THANK YOU</div>
     <p>thank you for every order, every review, every share, every message telling us to keep going. we saw all of them.</p>
@@ -153,10 +174,42 @@
 
   <section class="help">
     <div class="h">QUESTIONS ABOUT YOUR ORDER?</div>
-    <p>email us with your order number and we'll get back to you.</p>
+    <p>email me with your order number. it comes straight to me.</p>
     <a class="btn" href="mailto:ceo@starkagune.com">EMAIL CEO@STARKAGUNE.COM</a>
   </section>
+  <div class="parade bot" aria-hidden="true"><div class="track" data-row="bot"></div></div>
+
 
   <footer>STAR KAGUNE &middot; 2026</footer>
+
+<div class="crowd" aria-hidden="true"></div>
+<script>
+(function(){
+  var N=50, src=function(i){return 'figs/f'+(i<10?'0':'')+i+'.png';};
+  document.querySelectorAll('.parade .track').forEach(function(t,k){
+    var h='', start=k?25:0;
+    for(var r=0;r<2;r++) for(var i=start;i<start+25;i++) h+='<img src="'+src(i)+'" alt="" loading="'+(k?'lazy':'eager')+'">';
+    t.innerHTML=h;
+  });
+  var crowd=document.querySelector('.crowd'), seed=7;
+  function rnd(){ seed=(seed*16807)%2147483647; return seed/2147483647; }
+  function place(){
+    crowd.innerHTML=''; seed=7;
+    var W=document.documentElement.clientWidth, H=document.body.scrollHeight;
+    var gutter=(W-660)/2-24; if(gutter<110) return;
+    var top=400, span=H-top-420, n=N, html='';
+    for(var i=0;i<n;i++){
+      var side=i%2, row=Math.floor(i/2), size=Math.min(150, 84+rnd()*Math.min(70,gutter-90));
+      var y=top+row*(span/(n/2))+rnd()*40;
+      var x=side? (W-gutter-12)+rnd()*Math.max(0,gutter-size) : 12+rnd()*Math.max(0,gutter-size);
+      var r=(rnd()*24-12).toFixed(1);
+      html+='<img src="'+src((i*7)%N)+'" alt="" loading="lazy" style="left:'+x.toFixed(0)+'px;top:'+y.toFixed(0)+'px;height:'+size.toFixed(0)+'px;--r:'+r+'deg;animation-delay:'+(i*0.06).toFixed(2)+'s,'+(-rnd()*3).toFixed(2)+'s">';
+    }
+    crowd.innerHTML=html;
+  }
+  window.addEventListener('load',place);
+  var to; window.addEventListener('resize',function(){clearTimeout(to);to=setTimeout(place,200);});
+})();
+</script>
 </body>
 </html>
