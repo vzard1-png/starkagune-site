@@ -98,6 +98,37 @@
   @media (min-width:640px) { .parade img { height:120px; } }
   @media (prefers-reduced-motion:reduce) { .parade .track, .parade img { animation:none; } .crowd img { animation:none; opacity:1; transform:rotate(var(--r)); } }
   @media (prefers-reduced-motion:reduce) { .ticker span { animation:none; padding-left:16px; } }
+  .obtn { margin-top:12px; font-size:15px; }
+  .small { font-size:15px !important; margin:-4px 0 12px !important; }
+  .ostats { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:6px 0 14px; }
+  .ostat { background:#fff; border:3px solid var(--ink); border-radius:14px; box-shadow:4px 4px 0 var(--ink); padding:10px 12px; }
+  .ostat b { display:block; font-family:'Bowlby One', Impact, sans-serif; font-weight:400; font-size:28px; line-height:1; }
+  .ostat span { display:block; font-size:14px; line-height:1.3; font-weight:800; margin-top:4px; }
+  .ostat.go { background:#c9f2c7; } .ostat.wait { background:var(--peach); }
+  .bar { height:16px; border:3px solid var(--ink); border-radius:999px; background:#fff; overflow:hidden; margin:0 0 16px; }
+  .bar i { display:block; height:100%; background:var(--pink); border-right:3px solid var(--ink); }
+  .trackbox { background:#fff; border:4px solid var(--ink); border-radius:20px; box-shadow:6px 6px 0 var(--ink); padding:16px 14px 18px; margin:6px 0 10px; }
+  .tb-h { font-size:16px !important; line-height:1.45 !important; margin-bottom:6px !important; }
+  .tform label { display:block; font-size:16px; line-height:1.45; font-weight:800; margin-bottom:10px; }
+  .t-note { font-size:13px !important; color:var(--muted); margin:8px 0 0 !important; }
+  .t-help { font-size:15px !important; line-height:1.5 !important; margin:14px 0 0 !important; padding-top:12px; border-top:3px dashed rgba(27,27,27,.25); }
+  .t-help a { color:var(--ink); font-weight:900; }
+  .t-row { display:flex; gap:8px; }
+  .t-row input { flex:1; min-width:0; font:inherit; font-size:16px; padding:11px 12px; border:3px solid var(--ink); border-radius:12px; background:var(--paper); }
+  .t-row button { font-family:'Bowlby One', Impact, sans-serif; font-size:15px; padding:10px 16px 8px; background:var(--ink); color:var(--yel); border:3px solid var(--ink); border-radius:999px; cursor:pointer; }
+  .steps { display:grid; gap:10px; margin:4px 0 14px; }
+  .step { background:#fff; border:3px solid var(--ink); border-radius:14px; padding:10px 14px; }
+  .step b { display:block; font-family:'Bowlby One', Impact, sans-serif; font-weight:400; font-size:17px; margin-bottom:3px; }
+  .step span { display:block; font-size:16px; line-height:1.45; }
+  .faq { display:grid; gap:10px; margin:4px 0 18px; }
+  .faq details { background:#fff; border:3px solid var(--ink); border-radius:14px; box-shadow:3px 3px 0 var(--ink); }
+  .faq summary { cursor:pointer; list-style:none; padding:12px 44px 12px 14px; font-weight:900; font-size:17px; position:relative; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary::after { content:"+"; position:absolute; right:14px; top:7px; font-family:'Bowlby One', Impact, sans-serif; font-size:22px; }
+  .faq details[open] summary::after { content:"-"; }
+  .faq details p { font-size:16px !important; line-height:1.5 !important; padding:0 14px 12px; margin:0 !important; }
+  .faq summary:focus-visible, .t-row button:focus-visible, .t-row input:focus-visible { outline:3px solid var(--pink); outline-offset:2px; }
+  @media (min-width:640px) { .ostats { grid-template-columns:repeat(4,1fr); } .ostat { text-align:center; } }
 </style>
 </head>
 <body>
@@ -112,12 +143,53 @@
     <p class="big">it's umair. on december 3rd, shopify shut star kagune down.</p>
     <p>the reason is ip. crunchyroll. this website is closed.</p>
 
-    <div class="orders">
-      <div class="h">GOT AN ORDER WITH US?</div>
-      <p>breathe. every single order is getting packed and shipped. your tracking comes by email like normal. if anything shows up wrong, email me and i'll make it right.</p>
+    <section class="orders" id="order" aria-labelledby="order-h">
+      <div class="h" id="order-h">GOT AN ORDER WITH US? IT'S SAFE.</div>
+      <p>Shopify closing the store did not cancel your order. Every order that came in is still getting packed and shipped from Texas, by hand, the same way we've done 10,000+ before. Here's exactly where things are.</p>
+      <a class="btn obtn" href="#track">TRACK MY ORDER</a>
+    </section>
+
+    <div class="sec">WHERE EVERY ORDER IS</div>
+    <p class="soft small">Black Friday to Dec 3. Updated Dec 12.</p>
+    <div class="ostats">
+      <div class="ostat"><b>208</b><span>boxes in total</span></div>
+      <div class="ostat go"><b>87</b><span>already with USPS, UPS or FedEx</span></div>
+      <div class="ostat"><b>39</b><span>everything's here, going out next</span></div>
+      <div class="ostat wait"><b>82</b><span>waiting on our last supplier shipment</span></div>
+    </div>
+    <div class="bar" role="img" aria-label="87 of 208 boxes are with the carrier"><i style="width:42%"></i></div>
+    <p>Each of those 82 boxes is waiting on at least one figure from our last supplier shipment. It's held at customs in Cincinnati. I've opened a case with DHL. The moment it lands, those boxes get finished and go out. I'm not shipping anyone half an order.</p>
+
+    <div class="sec" id="track">TRACK YOUR ORDER</div>
+    <div class="trackbox">
+      <form class="tform" action="https://www.track123.com/track" method="get" target="_blank" rel="noopener">
+        <label for="tn">Paste the tracking number from your "your box is on the way" email. It starts with 9200 (USPS) or 1Z (UPS).</label>
+        <div class="t-row"><input id="tn" name="trackNos" required autocomplete="off" spellcheck="false" placeholder="9200 1902 6733 ..."><button type="submit">TRACK</button></div>
+        <p class="t-note">Opens your live tracking on Track123 in a new tab.</p>
+      </form>
+      <p class="t-help"><b>Can't find your tracking email?</b> Check spam and promotions first. Still nothing? Email <a href="mailto:ceo@starkagune.com?subject=Tracking%20for%20my%20order">ceo@starkagune.com</a> with your order number and I'll send it to you.</p>
     </div>
 
-    <div class="sec">HOW THIS STARTED</div>
+    <div class="sec">WHAT YOUR TRACKING MEANS</div>
+    <div class="steps">
+      <div class="step"><b>"Label created"</b><span>Normal. I bought every label up front, so this shows before your box is picked up. You're in line. It starts moving the moment the carrier scans it.</span></div>
+      <div class="step"><b>"In transit"</b><span>It's out of my hands and on its way. Every scan from here to your door shows up.</span></div>
+      <div class="step"><b>"Delivered" but no box?</b><span>Check with neighbors and your mailroom, give it a day, then email me your order number.</span></div>
+    </div>
+
+    <div class="sec">QUESTIONS</div>
+    <div class="faq">
+      <details><summary>Did my order actually go through?</summary><p>If you were charged and got an order number, yes. The store closing didn't cancel it. No confirmation email? Check spam and promotions, then search your inbox for "Star Kagune". Still can't find it? Email me and I'll look it up.</p></details>
+      <details><summary>When will my order ship?</summary><p>If everything in it is here, it's going out next. If one of your figures is in the supplier shipment held at customs, your box ships as soon as that lands. Either way, your tracking email comes the moment it moves.</p></details>
+      <details><summary>Will it get here before Christmas?</summary><p>I won't promise you a date I don't control. Boxes with everything here are going out first. If you need it by a certain day, email me your order number and I'll tell you straight where yours stands.</p></details>
+      <details><summary>My tracking hasn't moved in days.</summary><p>That's the "label created" stage. Your label was printed early, so it can sit there while your box is still in line to be packed. It updates as soon as the carrier scans it.</p></details>
+      <details><summary>I need to change my address.</summary><p>If it hasn't shipped yet, email me your order number and the full new address. I'll fix it before it goes out.</p></details>
+      <details><summary>Something's missing or broken.</summary><p>Don't stress. Send a photo and your order number to ceo@starkagune.com and I'll sort it out.</p></details>
+      <details><summary>What if part of my order can't ship?</summary><p>Then I email you myself before anything happens. You won't be left guessing.</p></details>
+      <details><summary>Can I still order?</summary><p>No. The store is closed and isn't taking new orders. Follow @starkagune on Instagram to hear from me.</p></details>
+    </div>
+
+<div class="sec">HOW THIS STARTED</div>
     <p>i was 18 when i started this. it wasn't figures back then. it was t-shirts.</p>
     <p>i wanted good quality shirts of the shows i loved, and nobody was making them. so i figured i'd make them myself.</p>
     <p>then we created led light boxes. those were pretty cool. then we created mini figures, and those took over. they became the bestsellers of the whole store, so we just kept making more.</p>
@@ -184,6 +256,7 @@
 
 <div class="crowd" aria-hidden="true"></div>
 <script>
+document.querySelector('.tform').addEventListener('submit',function(){var i=document.getElementById('tn');i.value=i.value.replace(/\s+/g,'').toUpperCase();});
 (function(){
   var N=50, src=function(i){return 'figs/f'+(i<10?'0':'')+i+'.png';};
   document.querySelectorAll('.parade .track').forEach(function(t,k){
